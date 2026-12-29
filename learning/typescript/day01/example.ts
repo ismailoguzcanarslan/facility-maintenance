@@ -1,4 +1,7 @@
-// Day 1 — TypeScript basics: primitive types, const/let, union types, function signatures.
+﻿// Day 1 - TypeScript basics: primitive types, const/let, union types, function signatures.
+
+// `export {}` makes this file a module, so its names do not clash with other files.
+export {};
 
 // 1) Primitive types. TypeScript infers the type from the value, so the annotation is optional here.
 const facilityName: string = "Istanbul Plant A";

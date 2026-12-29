@@ -11,6 +11,7 @@ These decisions are settled — continue from here, do not re-debate them.
   - `Equipment` → N:1 `Facility`
   - `WorkOrder` → N:1 `Equipment`; columns `Priority`, `Status`, `DueDate`, `EstimatedCost`
   - `Skill` ↔ `WorkOrder` (N:N)
+- Publisher (all solutions share it): display name `Oguz Labs`, name `oguzlabs`, prefix `ogz`, choice value prefix `10500`. Schema names look like `ogz_workorder`, `ogz_duedate`. Prefix cannot be changed once components exist.
 - Not one big end-to-end product: small, self-contained mini projects on a shared base. Never drop a topic from the list; cover each with a small example.
 
 ## Environment
@@ -44,6 +45,8 @@ Weeks 1–3: last 20 minutes of each day = TypeScript fundamentals.
 - Explanations in **Turkish**. Project/table/column/variable names, code and commit messages in **English**.
 - Per topic: short concept + 1–2 resources → Claude's worked example → user writes a similar piece → Claude reviews → 3–5 check questions.
 - User runs all sign-in, tenant and deployment commands. Give commands **one at a time** with expected output; wait for the user's result before the next step.
+- User runs all git operations (branch, add, commit, push, PR) themselves. Claude gives the commands and suggests commit messages, never commits or pushes.
+- Repo: https://github.com/ismailoguzcanarslan/facility-maintenance (public). Commits use the GitHub noreply email.
 - Never ask the user to paste passwords, secrets or tokens into chat.
 - Before every pac operation: have the user confirm the active profile is `fm-admin` (`pac auth list`, `*` on fm-admin).
 - Verify licensing, pricing and preview-feature claims against current Microsoft sources.
@@ -58,3 +61,9 @@ Weeks 1–3: last 20 minutes of each day = TypeScript fundamentals.
   - TS day01 (learning/typescript): primitives, const/let, union literal types, function signatures, tsx vs tsc. Exercise passes.
   - Open for Day 2 start (5 min): exercise.ts cleanup — `===`, remove dead switch in isClosed, drop `amount != null` in formatCost, missing `;`.
   - Note: user had skipped the TS/React/C# self-rating; infer level from exercises.
+- 2026-12-29 — Week 1 Day 2 done:
+  - Day 1 exercise cleanup done. Git repo initialised, first commit, pushed to public GitHub repo (noreply email, amended author).
+  - Concepts: solution, publisher/prefix, managed vs unmanaged, layers (unmanaged active layer on top). Publisher decided: `ogz`.
+  - TS day02: interface vs class (structural typing, erased at runtime), optional/readonly, arrays, filter/map/reduce, `??`, implicit return, `export {}` modules. Exercise passes.
+  - User knows C# well (thinks in classes/LINQ) — C# comparisons help.
+  - Day 3 plan: create publisher + solution in fm-dev, `pac solution` export/unpack into repo, Prettier setup.
