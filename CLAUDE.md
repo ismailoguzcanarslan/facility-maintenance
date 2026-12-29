@@ -1,0 +1,60 @@
+# facility-maintenance — Learning Plan & Working Rules
+
+Goal: become a full-stack Power Platform developer who stays valuable in the AI/agent era (low-code + pro-code + agents together). Background: AB-400, AB-410.
+These decisions are settled — continue from here, do not re-debate them.
+
+## Project
+- Name: `facility-maintenance` (facility maintenance & fault management). Folder: `C:\projects\facility-maintenance`.
+- Portfolio project; all data is fictional.
+- Tables:
+  - `Facility`
+  - `Equipment` → N:1 `Facility`
+  - `WorkOrder` → N:1 `Equipment`; columns `Priority`, `Status`, `DueDate`, `EstimatedCost`
+  - `Skill` ↔ `WorkOrder` (N:N)
+- Not one big end-to-end product: small, self-contained mini projects on a shared base. Never drop a topic from the list; cover each with a small example.
+
+## Environment
+- Own tenant, user is admin. Power Apps Premium licence. Other licences as trials only when needed.
+- Do NOT start the Copilot Studio trial or the Azure free account before their module (week 9 / week 11).
+- Environments: `fm-dev`, `fm-test`.
+  - Both are **Sandbox** (decided 2026-12-28): no inactivity auto-deletion, supports copy/backup/reset. They use tenant Dataverse capacity (≥1 GB free needed per new environment; tenant default 10 GB + 250 MB per Premium licence).
+  - Region `europe` (crm4), base currency USD, language English (1033). URLs: `fm-dev.crm4.dynamics.com`, `fm-test.crm4.dynamics.com`.
+  - Old TenderDesk-Dev environment was deleted on 2026-12-28.
+  - `fm-dev`: https://fm-dev.crm4.dynamics.com/ — env ID `49199cfa-9a13-e40f-8dee-8242bcb7b953` (created 2026-12-28 via pac).
+  - `fm-test`: https://fm-test.crm4.dynamics.com/ — env ID `edd73b98-cba8-e1f1-8a7e-e9313893854d` (created 2026-12-28 via pac).
+- pac auth profile name: `fm-admin`.
+
+## Schedule (≈15 weeks, 5 days/week, 1–2 h/day)
+| Week | Topic | Mini project |
+|---|---|---|
+| 1 | ALM: Git, pac, managed/unmanaged layers, env variables, connection references, GitHub Actions dev→test, service principal + application user (prefer federated/OIDC over secrets) | — |
+| 2–3 | Dataverse & security: 1:N, N:1, N:N, alternate key, choice, security role, business unit, team, column security, Web API, ServiceClient | — |
+| 4–6 | Frontend: short canvas app, generative page, model-driven app, custom page, client API; mainly React + TS + Fluent UI v9 code app (incl. CSP), field & dataset PCF, Jest & Playwright | Work Order App, SLA Timer |
+| 7–8 | Backend: C# plug-ins (stage, pre/post image, shared variables), Custom API + business event, CreateMultiple/UpdateMultiple, elastic & virtual tables, unit tests | Business Rules |
+| 9 | First agent: Copilot Studio, Custom API as tool, user auth, topic YAML | Maintenance Agent |
+| 10 | Power Automate, Power Fx, custom connector: trigger filters, try/catch, child flow, paging, changeset | Notifications |
+| 11–12 | Azure: Functions, Durable Functions, webhook, Service Bus queue, Key Vault, managed identity, APIM; pipeline: solution checker, tests, deployment settings | Overdue Worker |
+| 13–14 | Advanced AI: Foundry Agent Service, Agents SDK, Dataverse MCP, own MCP server, A2A, RAG, evaluation, responsible AI | Smart Diagnosis |
+| 15 | Monitoring & governance: Application Insights, Monitor, Managed Environments, DLP | — |
+| Optional | Fabric/Synapse Link, Power BI | — |
+
+Weeks 1–3: last 20 minutes of each day = TypeScript fundamentals.
+
+## Working rules
+- Explanations in **Turkish**. Project/table/column/variable names, code and commit messages in **English**.
+- Per topic: short concept + 1–2 resources → Claude's worked example → user writes a similar piece → Claude reviews → 3–5 check questions.
+- User runs all sign-in, tenant and deployment commands. Give commands **one at a time** with expected output; wait for the user's result before the next step.
+- Never ask the user to paste passwords, secrets or tokens into chat.
+- Before every pac operation: have the user confirm the active profile is `fm-admin` (`pac auth list`, `*` on fm-admin).
+- Verify licensing, pricing and preview-feature claims against current Microsoft sources.
+- No rush, digest each step. When the day's plan is done, stop the user and give a day summary (what was done, key concepts, check questions); do not start the next day's topic.
+- A mini project is done when it works, is deployed to `fm-test`, and has a short README. If time runs out, cut scope — never extend the schedule.
+
+## Progress log
+- 2026-12-28 — Week 1 Day 1 done:
+  - Tools: gh 2.108 installed, git 2.56.1, .NET 10 SDK added (pac 2.x needs it), pac 2.17.1.
+  - pac profile `fm-admin` created and bound to fm-dev; old unnamed profile removed. TenderDesk-Dev deleted (via admin center; `pac admin delete` reported OK but did not delete).
+  - fm-dev and fm-test created as Sandbox via pac.
+  - TS day01 (learning/typescript): primitives, const/let, union literal types, function signatures, tsx vs tsc. Exercise passes.
+  - Open for Day 2 start (5 min): exercise.ts cleanup — `===`, remove dead switch in isClosed, drop `amount != null` in formatCost, missing `;`.
+  - Note: user had skipped the TS/React/C# self-rating; infer level from exercises.
