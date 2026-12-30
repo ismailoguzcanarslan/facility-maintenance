@@ -17,7 +17,6 @@ type Priority = "Low" | "Normal" | "High" | "Critical";
 let priority: Priority = "High";
 // priority = "Urgent"; // Error: '"Urgent"' is not assignable to type 'Priority'
 
-
 // 3) Function signature: parameter types and return type.
 function getResponseHours(priority: Priority): number {
   switch (priority) {
