@@ -25,21 +25,22 @@ These decisions are settled — continue from here, do not re-debate them.
   - `fm-test`: https://fm-test.crm4.dynamics.com/ — env ID `edd73b98-cba8-e1f1-8a7e-e9313893854d` (created 2026-12-28 via pac).
 - pac auth profile name: `fm-admin`.
 
-## Schedule (≈15 weeks, 5 days/week, 1–2 h/day)
+## Schedule (≈15 weeks, 5 days/week, 1–2 h/day) — revised 2026-12-30 (faster TS/React, more AI)
 | Week | Topic | Mini project |
 |---|---|---|
 | 1 | ALM: Git, pac, managed/unmanaged layers, env variables, connection references, GitHub Actions dev→test, service principal + application user (prefer federated/OIDC over secrets) | — |
 | 2–3 | Dataverse & security: 1:N, N:1, N:N, alternate key, choice, security role, business unit, team, column security, Web API, ServiceClient | — |
-| 4–6 | Frontend: short canvas app, generative page, model-driven app, custom page, client API; mainly React + TS + Fluent UI v9 code app (incl. CSP), field & dataset PCF, Jest & Playwright | Work Order App, SLA Timer |
-| 7–8 | Backend: C# plug-ins (stage, pre/post image, shared variables), Custom API + business event, CreateMultiple/UpdateMultiple, elastic & virtual tables, unit tests | Business Rules |
-| 9 | First agent: Copilot Studio, Custom API as tool, user auth, topic YAML | Maintenance Agent |
-| 10 | Power Automate, Power Fx, custom connector: trigger filters, try/catch, child flow, paging, changeset | Notifications |
-| 11–12 | Azure: Functions, Durable Functions, webhook, Service Bus queue, Key Vault, managed identity, APIM; pipeline: solution checker, tests, deployment settings | Overdue Worker |
-| 13–14 | Advanced AI: Foundry Agent Service, Agents SDK, Dataverse MCP, own MCP server, A2A, RAG, evaluation, responsible AI | Smart Diagnosis |
+| 4–5 | Frontend: short canvas app, generative page, model-driven app, custom page, client API; mainly React + TS + Fluent UI v9 code app (incl. CSP), field & dataset PCF, Jest & Playwright | Work Order App, SLA Timer |
+| 6–7 | Backend: C# plug-ins (stage, pre/post image, shared variables), Custom API + business event, CreateMultiple/UpdateMultiple, elastic & virtual tables, unit tests | Business Rules |
+| 8 | First agent: Copilot Studio, Custom API as tool, user auth, topic YAML | Maintenance Agent |
+| 9 | Power Automate, Power Fx, custom connector: trigger filters, try/catch, child flow, paging, changeset | Notifications |
+| 10–11 | Azure: Functions, Durable Functions, webhook, Service Bus queue, Key Vault, managed identity, APIM; pipeline: solution checker, tests, deployment settings. AI-103 prep starts | Overdue Worker |
+| 12–14 | Advanced AI: Foundry Agent Service, Agents SDK, Dataverse MCP, own MCP server, A2A, RAG, evaluation, responsible AI (AI-103 coverage) | Smart Diagnosis |
 | 15 | Monitoring & governance: Application Insights, Monitor, Managed Environments, DLP | — |
 | Optional | Fabric/Synapse Link, Power BI | — |
 
-Weeks 1–3: last 20 minutes of each day = TypeScript fundamentals.
+Daily side slot (weeks 1–3): TypeScript at a faster pace (user knows C# well: less explanation, more code; C# comparisons). Finish TS basics in week 1 (generics, async/await, narrowing, utility types), then React + TS (Vite, components, state) from week 2, so weeks 4–5 can go straight to code app / PCF.
+Career goal: AI-103 (Azure AI Apps and Agents Developer Associate, Foundry-based) in 2027. Copilot Studio trial / Azure free account still start only when their module arrives.
 
 ## Working rules
 - Explanations in **Turkish**. Project/table/column/variable names, code and commit messages in **English**.
@@ -51,7 +52,7 @@ Weeks 1–3: last 20 minutes of each day = TypeScript fundamentals.
 - Before every pac operation: have the user confirm the active profile is `fm-admin` (`pac auth list`, `*` on fm-admin).
 - Verify licensing, pricing and preview-feature claims against current Microsoft sources.
 - No rush, digest each step. When the day's plan is done, stop the user and give a day summary (what was done, key concepts, check questions); do not start the next day's topic.
-- A mini project is done when it works, is deployed to `fm-test`, and has a short README. If time runs out, cut scope — never extend the schedule.
+- A mini project is done when it works, is deployed to `fm-test`, and has a short README. If time runs out, cut scope first; a small schedule extension is acceptable to the user (decided 2026-12-30).
 
 ## Progress log
 - 2026-12-28 — Week 1 Day 1 done:
