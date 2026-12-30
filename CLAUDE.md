@@ -47,6 +47,7 @@ Career goal: AI-103 (Azure AI Apps and Agents Developer Associate, Foundry-based
 - Per topic: short concept + 1–2 resources → Claude's worked example → user writes a similar piece → Claude reviews → 3–5 check questions.
 - User runs all sign-in, tenant and deployment commands. Give commands **one at a time** with expected output; wait for the user's result before the next step.
 - User runs all git operations (branch, add, commit, push, PR) themselves. Claude gives the commands and suggests commit messages, never commits or pushes.
+- Git flow: feature branch -> `git add .` -> commit -> push -> `gh pr create` -> `gh pr merge --merge --delete-branch` -> switch main + pull. Give commands as a plain numbered list, each with a one-line Turkish note on what it does.
 - Repo: https://github.com/ismailoguzcanarslan/facility-maintenance (public). Commits use the GitHub noreply email.
 - Never ask the user to paste passwords, secrets or tokens into chat.
 - Before every pac operation: have the user confirm the active profile is `fm-admin` (`pac auth list`, `*` on fm-admin).
@@ -68,3 +69,9 @@ Career goal: AI-103 (Azure AI Apps and Agents Developer Associate, Foundry-based
   - TS day02: interface vs class (structural typing, erased at runtime), optional/readonly, arrays, filter/map/reduce, `??`, implicit return, `export {}` modules. Exercise passes.
   - User knows C# well (thinks in classes/LINQ) — C# comparisons help.
   - Day 3 plan: create publisher + solution in fm-dev, `pac solution` export/unpack into repo, Prettier setup.
+- 2026-12-30 — Week 1 Day 3 done:
+  - Publisher `Oguz Labs` (oguzlabs, prefix `ogz`, choice prefix 10500) and unmanaged solution `FacilityMaintenance` 1.0.0.0 created in fm-dev via maker portal (set as preferred solution). Brave blocks make.powerapps.com; user uses Chrome.
+  - `pac solution clone` -> `solutions/FacilityMaintenance` (cdsproj + src/Other). From now on update with `pac solution sync`, not clone.
+  - First PR flow done (branch -> PR #1 -> merge). Prettier added (root .prettierrc.json/.prettierignore, .vscode format on save, `npm run format`).
+  - TS day03: generics (`<T>`, constraints, arrow-generic syntax, `<T,>` in .tsx), async/await, Promise.all, reduce vs for...of. Exercise passes (parallel ~264 ms). User prefers arrow functions.
+  - Day 4 plan: TS narrowing + utility types; ALM: environment variables + connection references, start GitHub Actions dev->test (service principal / OIDC).
