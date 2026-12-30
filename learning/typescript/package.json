@@ -3,9 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "format": "prettier --write ."
   },
   "devDependencies": {
+    "prettier": "^3.10.3",
     "tsx": "^4.19.0",
     "typescript": "^5.7.0"
   }

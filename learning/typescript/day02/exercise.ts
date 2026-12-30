@@ -8,43 +8,43 @@ export {};
 // TODO 1: Define an interface `Equipment` with:
 //   id (string, read-only), name (string), facilityId (string),
 //   serialNumber (string, optional), isCritical (boolean)
-interface Equipment{
-    readonly id: string;
-    name: string;
-    facilityId: string;
-    serialNumber?: string;
-    isCritical: boolean;
+interface Equipment {
+  readonly id: string;
+  name: string;
+  facilityId: string;
+  serialNumber?: string;
+  isCritical: boolean;
 }
 
 // TODO 2: Create a constant `equipmentList` of type Equipment[] with 3 items.
 //   At least one item should have no serialNumber, and at least one should have isCritical: true.
 const equipmentList: Equipment[] = [
-    {
-        id: "EQ-001",
-        name: "Main Water Pump",
-        facilityId: "F-001",
-        serialNumber: "WP-2023-0142",
-        isCritical: true
-    },
-    {
-        id: "EQ-002",
-        name: "Rooftop HVAC Unit",
-        facilityId: "F-001",
-        serialNumber: "HV-2021-0877",
-        isCritical: false
-    },
-    {
-        id: "EQ-003",
-        name: "Backup Generator",
-        facilityId: "F-002",
-        isCritical: true
-    },
-    {
-        id: "EQ-004",
-        name: "Freight Elevator",
-        facilityId: "F-002",
-        isCritical: false
-    }
+  {
+    id: "EQ-001",
+    name: "Main Water Pump",
+    facilityId: "F-001",
+    serialNumber: "WP-2023-0142",
+    isCritical: true,
+  },
+  {
+    id: "EQ-002",
+    name: "Rooftop HVAC Unit",
+    facilityId: "F-001",
+    serialNumber: "HV-2021-0877",
+    isCritical: false,
+  },
+  {
+    id: "EQ-003",
+    name: "Backup Generator",
+    facilityId: "F-002",
+    isCritical: true,
+  },
+  {
+    id: "EQ-004",
+    name: "Freight Elevator",
+    facilityId: "F-002",
+    isCritical: false,
+  },
 ];
 
 // TODO 3: Write a function `getCriticalNames` that takes Equipment[]
@@ -58,9 +58,8 @@ const getCriticalNames = (list: Equipment[]): string[] =>
 //   Hint: the ?? operator.
 
 const describeEquipment = (equipment: Equipment): string => {
-    return `${equipment.name} (SN: ${equipment.serialNumber ?? "unknown"})`;
-}
-
+  return `${equipment.name} (SN: ${equipment.serialNumber ?? "unknown"})`;
+};
 
 // TODO 5: Uncomment and run.
 console.log(getCriticalNames(equipmentList));

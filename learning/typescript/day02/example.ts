@@ -10,7 +10,7 @@ interface Facility {
   id: string;
   name: string;
   city: string;
-}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+}
 
 // 2) Optional property (?): the object may or may not have it. Its type becomes `number | undefined`.
 //    `readonly`: the property cannot be changed after the object is created.
@@ -26,9 +26,26 @@ const plant: Facility = { id: "F-001", name: "Istanbul Plant A", city: "Istanbul
 
 // 3) Arrays: `WorkOrder[]` means "an array of WorkOrder objects".
 const workOrders: WorkOrder[] = [
-  { id: "WO-001", title: "Replace pump seal", priority: "High", dueDate: new Date("2026-12-30"), estimatedCost: 450 },
-  { id: "WO-002", title: "Inspect fire alarm", priority: "Normal", dueDate: new Date("2027-01-05") },
-  { id: "WO-003", title: "Boiler pressure drop", priority: "Critical", dueDate: new Date("2026-12-29"), estimatedCost: 1200 },
+  {
+    id: "WO-001",
+    title: "Replace pump seal",
+    priority: "High",
+    dueDate: new Date("2026-12-30"),
+    estimatedCost: 450,
+  },
+  {
+    id: "WO-002",
+    title: "Inspect fire alarm",
+    priority: "Normal",
+    dueDate: new Date("2027-01-05"),
+  },
+  {
+    id: "WO-003",
+    title: "Boiler pressure drop",
+    priority: "Critical",
+    dueDate: new Date("2026-12-29"),
+    estimatedCost: 1200,
+  },
 ];
 
 //workOrders[0].id = "X"; // Error: Cannot assign to 'id' because it is a read-only property.
